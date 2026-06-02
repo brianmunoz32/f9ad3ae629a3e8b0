@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ws-client"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "websockets>=12.0",
+    "anthropic>=0.40.0",
+    "python-dotenv>=1.0.0",
+    "httpx[http2]>=0.27.0",
+]
+
+[project.scripts]
+ws-client = "ws_client.main:run"
+ws-agent = "ws_client.agent:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
